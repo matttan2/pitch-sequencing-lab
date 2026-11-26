@@ -4,6 +4,7 @@ data/
 *.pdf
 .venv/
 .vercel/
+public/
 .env
 .env.*
 !.env.example

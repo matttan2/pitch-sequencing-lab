@@ -30,7 +30,8 @@ python3 display.py --model data/models/434378/2023-2024-min10.json
 The repository includes a FastAPI entrypoint in `app.py` and Vercel configuration.
 Import `matttan2/pitch-sequencing-lab` into Vercel, select the **Hobby** plan, use
 the repository root, and keep the detected **FastAPI** framework. No environment
-variables, API keys, database, or custom build command are required. Set `main`
+variables, API keys, or database are required. The build command is already
+configured in `vercel.json`; `build.py` copies `web/` into `public/` for the CDN. Set `main`
 as the production branch so future pushes deploy automatically.
 
 Vercel serves the existing frontend as static assets and runs `/api` routes in a

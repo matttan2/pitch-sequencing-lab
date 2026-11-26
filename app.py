@@ -125,6 +125,6 @@ def analysis(pitcher: str = Query(min_length=1, max_length=80),
     return JSONResponse(result, headers=API_HEADERS)
 
 
-# Vercel promotes these static files to its CDN; uvicorn serves the same files
-# locally. Declare this last so the API routes take priority.
+# build.py copies these files to public/ for Vercel's CDN. This mount also
+# serves them under uvicorn locally. API routes take priority.
 app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="website")

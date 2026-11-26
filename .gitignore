@@ -1,0 +1,12 @@
+__pycache__/
+data/
+.DS_Store
+*.pdf
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

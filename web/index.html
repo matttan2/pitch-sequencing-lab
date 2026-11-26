@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372e">
+  <title>Pitch Sequencing Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell brand-row">
+      <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span> Pitch Sequencing Lab</a>
+      <a class="source" href="https://baseballsavant.mlb.com/statcast_search">Baseball Savant ↗</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="kicker" id="scope">MLB regular season</p>
+        <h1 id="player-title">Pitch sequencing</h1>
+        <p class="lede">Compare pitch choices by count, see where each pitch can take the plate appearance, and track changes across seasons.</p>
+      </div>
+      <button class="secondary" id="download" type="button" hidden>Download model JSON</button>
+    </div>
+
+    <form id="analysis-form" class="filters">
+      <div class="player-field">
+        <label for="pitcher">Pitcher name or MLB ID</label>
+        <input id="pitcher" name="pitcher" type="search" value="Justin Verlander" autocomplete="off" maxlength="80" required aria-describedby="lookup-status">
+        <div id="suggestions" class="suggestions" aria-label="Player matches" hidden></div>
+        <span id="lookup-status" class="sr-only" role="status"></span>
+      </div>
+      <div><label for="start">From season</label><input id="start" name="start" type="number" min="2008" step="1" value="2023" required></div>
+      <div><label for="end">Through season</label><input id="end" name="end" type="number" min="2008" step="1" value="2024" required></div>
+      <div><label for="min-samples" title="Minimum observations of a pitch at a count for policy selection">Min. policy pitches</label><input id="min-samples" name="min_samples" type="number" min="1" max="1000" value="10" required></div>
+      <button class="primary" id="run" type="submit">Run analysis <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div id="results" hidden>
+      <div class="overview">
+        <div class="view-picker"><label for="dataset">Model view</label><select id="dataset"></select></div>
+        <dl class="stats">
+          <div><dt>Modeled pitches</dt><dd id="pitch-total"></dd></div>
+          <div><dt>Seasons with data</dt><dd id="season-total"></dd></div>
+          <div><dt>Pitch types</dt><dd id="pitch-types"></dd></div>
+        </dl>
+      </div>
+      <section class="explore" aria-labelledby="explore-title">
+        <div class="count-panel">
+          <h2 id="explore-title">Count explorer</h2>
+          <p>Select a ball-strike count.</p>
+          <div id="counts" class="counts" role="group" aria-label="Ball-strike count"></div>
+        </div>
+        <div class="pitch-panel">
+          <div class="section-head"><div><h2 id="count-title">Pitch choices</h2><p id="count-detail"></p></div></div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Pitch choice results"><table id="pitch-table">
+            <thead><tr><th scope="col">Pitch</th><th scope="col">Pitches</th><th scope="col">Usage</th><th scope="col">One-pitch reward</th><th scope="col">PA reward</th></tr></thead>
+            <tbody id="pitch-rows"></tbody>
+          </table></div>
+          <p class="empty" id="no-count" hidden>No modeled pitches at this count for the selected view.</p>
+          <div id="policies" class="policies"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="transitions-title">
+        <div class="section-head"><div><h2 id="transitions-title">Next-pitch outcomes</h2><p id="transition-detail"></p></div></div>
+        <div id="transitions"></div>
+        <details class="projection" id="projection">
+          <summary>Projected plate-appearance outcomes</summary>
+          <p>The selected-pitch column models one pitch followed by the full-PA policy.</p>
+          <div class="table-wrap" id="projection-table" tabindex="0" role="region" aria-label="Projected outcome probabilities"></div>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="seasons-title">
+        <div class="section-head season-head">
+          <div><h2 id="seasons-title">Pitch mix by season</h2><p>Share of modeled pitches in each season.</p></div>
+          <div><label for="comparison">Season comparison</label><select id="comparison"><option value="all">All counts</option><option value="count">Selected count</option></select></div>
+        </div>
+        <div id="season-chart"></div>
+      </section>
+
+      <details class="audit">
+        <summary>Data coverage and model rules</summary>
+        <p>Source rows include regular-season pitches and can include automatic calls. The model uses the report’s pitch rewards, scores other plate-appearance endings at zero, and ends the chain at each plate-appearance result. PA reward projects one pitch followed by the full-PA policy. A dash indicates the available observations could not support the projection.</p>
+        <div id="audit-rows"></div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

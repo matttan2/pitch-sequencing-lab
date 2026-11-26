@@ -1,4 +1,5 @@
 import {auditDetails, el, number, outcomeChart, pitchRows, pitches, policyCards, projectionTable, seasonChart} from "./charts.js";
+import {createChain} from "./chain.js";
 
 const byId = id => document.getElementById(id);
 const form = byId("analysis-form");
@@ -7,6 +8,10 @@ const suggestions = byId("suggestions");
 const status = byId("status");
 const dataset = byId("dataset");
 const counts = byId("counts");
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const renderChain = createChain(selectCount);
+const siteTitle = document.title;
+let modelStarted = false;
 let model = null;
 let selectedCount = "0-0";
 let selectedPitch = null;
@@ -117,6 +122,7 @@ function render() {
   policyCards(byId("policies"), state);
   projectionTable(byId("projection-table"), state, active);
   seasonChart(byId("season-chart"), model, selectedCount, byId("comparison").value === "count", dataset.value, selectSeason);
+  if (!byId("panel-analytics").hidden) renderChain(activeData, selectedCount, selectedPitch);
 }
 
 function showModel(value) {
@@ -147,19 +153,21 @@ function showModel(value) {
   }));
   auditDetails(byId("audit-rows"), model.audit);
   byId("results").hidden = false;
+  byId("model-overview").hidden = false;
   byId("download").hidden = false;
   render();
   status.textContent = model.datasets.all.n ? "" : "No modeled pitches were available for this pitcher and season range.";
+  if (location.hash === "#markov-chain") scrollToSection(location.hash);
 }
 
-async function load(path) {
+async function load(request) {
   closeSuggestions();
   status.classList.remove("error");
   status.textContent = "Loading pitch data and running the model…";
   form.setAttribute("aria-busy", "true");
   for (const control of form.elements) control.disabled = true;
   try {
-    showModel(await getJSON(path));
+    showModel(await request());
   } catch (error) {
     status.classList.add("error");
     status.textContent = error.message;
@@ -169,11 +177,100 @@ async function load(path) {
   }
 }
 
-function analyze() {
+function analysisPath() {
   const query = new URLSearchParams(new FormData(form));
   if (selectedPlayer?.name === pitcher.value) query.set("pitcher", selectedPlayer.id);
-  return load(`/api/analysis?${query}`);
+  return `/api/analysis?${query}`;
 }
+
+function analyze() {
+  const path = analysisPath();
+  return load(() => getJSON(path));
+}
+
+function startModel() {
+  if (modelStarted) return;
+  modelStarted = true;
+  const path = analysisPath();
+  return load(async () => {
+    const config = await getJSON("/api/config");
+    for (const name of ["start", "end"]) {
+      byId(name).min = config.minSeason;
+      byId(name).max = config.maxSeason;
+    }
+    return getJSON(config.hasModel ? "/api/model" : path);
+  });
+}
+
+function showTab(tab) {
+  for (const button of tabs) {
+    const active = button === tab;
+    button.tabIndex = active ? 0 : -1;
+    button.setAttribute("aria-selected", String(active));
+    byId(button.getAttribute("aria-controls")).hidden = !active;
+  }
+  const showsModel = tab.id === "tab-analytics";
+  byId("model-intro").hidden = !showsModel;
+  byId("model-controls").hidden = !showsModel;
+  document.title = tab === tabs[0] ? siteTitle : `${tab.textContent.trim()} · ${siteTitle}`;
+  if (showsModel) startModel();
+  if (model && showsModel) renderChain(model.datasets[dataset.value], selectedCount, selectedPitch);
+}
+
+function scrollToSection(path) {
+  const section = byId(path.slice(1));
+  if (section) section.scrollIntoView({block: "start"});
+  else window.scrollTo(0, 0);
+}
+
+function selectTab(tab, path = tab.getAttribute("href")) {
+  if ((location.hash || "/") !== path) history.pushState(null, "", path);
+  showTab(tab);
+  scrollToSection(path);
+}
+
+function restoreTab() {
+  const section = byId(location.hash.slice(1));
+  const panel = section?.closest('[role="tabpanel"]');
+  const tab = tabs.find(link => link.hash === location.hash)
+    || (panel && byId(panel.getAttribute("aria-labelledby"))) || tabs[0];
+  showTab(tab);
+  if (section) scrollToSection(location.hash);
+}
+
+function bindPageLink(link, tab) {
+  link.addEventListener("click", event => {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const path = link.getAttribute("href");
+    selectTab(tab, path);
+    if (link !== tab) {
+      const section = byId(path.slice(1));
+      const panel = byId(tab.getAttribute("aria-controls"));
+      const heading = section?.querySelector("h1, h2") || panel.querySelector("h1") || byId("player-title");
+      heading.focus({preventScroll: true});
+    }
+  });
+}
+
+tabs.forEach((tab, index) => {
+  bindPageLink(tab, tab);
+  tab.addEventListener("keydown", event => {
+    const adjacent = {
+      ArrowLeft: tabs.at(index - 1),
+      ArrowRight: tabs[(index + 1) % tabs.length],
+      Home: tabs[0],
+      End: tabs.at(-1),
+      " ": tab,
+    }[event.key];
+    if (!adjacent) return;
+    event.preventDefault();
+    selectTab(adjacent);
+    adjacent.focus();
+  });
+});
+for (const link of document.querySelectorAll("[data-tab]")) bindPageLink(link, byId(link.dataset.tab));
+window.addEventListener("hashchange", restoreTab);
 
 form.addEventListener("submit", event => { event.preventDefault(); analyze(); });
 dataset.addEventListener("change", () => { selectedPitch = null; render(); });
@@ -187,15 +284,4 @@ byId("download").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-try {
-  const config = await getJSON("/api/config");
-  for (const name of ["start", "end"]) {
-    byId(name).min = config.minSeason;
-    byId(name).max = config.maxSeason;
-  }
-  if (config.hasModel) await load("/api/model");
-  else await analyze();
-} catch (error) {
-  status.classList.add("error");
-  status.textContent = error.message;
-}
+restoreTab();

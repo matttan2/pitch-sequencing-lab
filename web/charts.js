@@ -1,5 +1,5 @@
-const colors = ["#28745c", "#aa4d2c", "#426d82", "#896224", "#815787", "#34776b",
-  "#864f42", "#666934", "#506276", "#9b4865", "#796a59", "#846027"];
+const colors = ["#7cb7ff", "#ffbf8c", "#b7a7ec", "#80c9d7", "#ec99b0", "#bdd78e",
+  "#f1ce72", "#97b7df", "#d6a5dd", "#eca193", "#b3c5c9", "#d7b29a"];
 
 export const labels = {
   ball: "Ball", strike: "Strike", foul: "Foul", strikeout: "Strikeout", in_play_out: "Out in play",

@@ -10,7 +10,12 @@ From this folder, run the following with Python 3.9 or newer. The app uses the P
 python3 display.py
 ```
 
-Open [Pitch Sequencing Lab](http://127.0.0.1:8765). Enter a name or MLB player ID, choose the first and last seasons, and select **Run analysis**. The default view uses Justin Verlander's 2023–2024 seasons. Pick a count, then a pitch to see its observed outcomes and next counts. Expand **Projected plate-appearance outcomes** to compare the three policies and the selected pitch. Use **Model view** to switch between the pooled range and individual seasons.
+Open [Pitch Sequencing Lab](http://127.0.0.1:8765) for the project overview, then choose **Open analytics**. Enter a name or MLB player ID, choose the first and last seasons, and select **Run analysis**. The default analysis uses Justin Verlander's 2023–2024 seasons. Pick a count, then a pitch to see its observed outcomes and next counts. Expand **Projected plate-appearance outcomes** to compare the three policies and the selected pitch. Use **Model view** to switch between the pooled range and individual seasons.
+
+- **Analytics** shows pitch choices, next-pitch outcomes, plate-appearance projections, and the season comparison. Its **Markov chain** subsection shows the model as a directed graph. Choose the observed mix, greedy policy, full-PA policy, or one pitch type. Select a count for its outgoing probabilities and sample sizes. Turn on **Show all ending paths** to reveal every observed or modeled path to a plate-appearance ending for the chosen transition rule.
+- **How It Works** combines the methodology and mathematics. It documents data collection, cleaning, model assumptions, and policy eligibility, then explains the estimates and Bellman recurrence and works through Verlander's 1–2 changeup.
+
+The landing-page photograph is by [Iban Lopez Luna on Pexels](https://www.pexels.com/photo/dynamic-baseball-pitcher-in-action-at-tokyo-game-36780539/) and is used under the [Pexels License](https://www.pexels.com/license/).
 
 The local server stays open until you stop it with `Ctrl+C`. The first download for a pitcher and season requires internet access. Previously generated model JSON can open without fetching new data.
 

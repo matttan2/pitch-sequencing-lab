@@ -27,9 +27,21 @@ class LocalDashboardTest(unittest.TestCase):
             connection.close()
 
     def test_same_origin_request_can_load_dashboard(self):
-        status, headers = self.request(**{"Sec-Fetch-Site": "same-origin"})
-        self.assertEqual(status, 200)
-        self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
+        for path, media_type in [
+            ("/api/config", "application/json"),
+            ("/", "text/html"),
+            ("/chain.js", "text/javascript"),
+            ("/chain.css", "text/css"),
+            ("/home.css", "text/css"),
+            ("/pitching-delivery.jpg", "image/jpeg"),
+            ("/fonts/barlow-condensed-700.woff2", "font/woff2"),
+            ("/fonts/dm-sans.woff2", "font/woff2"),
+        ]:
+            with self.subTest(path=path):
+                status, headers = self.request(path, **{"Sec-Fetch-Site": "same-origin"})
+                self.assertEqual(status, 200)
+                self.assertEqual(headers.get_content_type(), media_type)
+                self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
 
     def test_nonlocal_host_and_cross_origin_api_requests_are_rejected(self):
         for path, headers in [

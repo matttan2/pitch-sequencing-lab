@@ -3,45 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18372e">
+  <meta name="theme-color" content="#10151d">
   <title>Pitch Sequencing Lab</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/chain.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell brand-row">
-      <a class="brand" href="/"><span class="diamond" aria-hidden="true"></span> Pitch Sequencing Lab</a>
+      <a class="brand" href="/" data-tab="tab-home" aria-label="Pitch Sequencing Lab home">
+        <svg class="brand-mark" viewBox="0 0 52 44" width="52" height="44" aria-hidden="true" focusable="false">
+          <g class="brand-trail" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 15h10M1 22h11M5 29h10"/>
+          </g>
+          <!-- Baseball icon adapted from Phosphor Icons; see icons-LICENSE.txt. -->
+          <svg x="10" y="1" width="42" height="42" viewBox="0 0 256 256">
+            <g class="brand-ball">
+              <circle cx="128" cy="128" r="96" fill="var(--ink)"/>
+              <path d="M60.66,59.58A95.74,95.74,0,0,1,89.33,128a95.74,95.74,0,0,1-28.67,68.42,96,96,0,0,1,0-136.84Zm134.68,0a96,96,0,0,0,0,136.84,96,96,0,0,0,0-136.84Z" fill="currentColor" opacity="0.25"/>
+              <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM72.09,195.91c.82-1,1.64-1.93,2.42-2.91A8,8,0,1,0,62,183l-1.34,1.62a87.82,87.82,0,0,1,0-113.24L62,73A8,8,0,1,0,74.51,63c-.78-1-1.6-2-2.42-2.91a87.84,87.84,0,0,1,111.82,0c-.82,1-1.64,1.92-2.42,2.91A8,8,0,1,0,194,73l1.34-1.62a87.82,87.82,0,0,1,0,113.24L194,183a8,8,0,1,0-12.48,10c.78,1,1.6,1.95,2.42,2.91a87.84,87.84,0,0,1-111.82,0Zm23.8-50.59a104.5,104.5,0,0,1-4.48,17.35,8,8,0,0,1-15.09-5.34,87.1,87.1,0,0,0,3.79-14.65,8,8,0,1,1,15.78,2.64Zm0-34.64a8,8,0,0,1-6.57,9.21A8.52,8.52,0,0,1,88,120a8,8,0,0,1-7.88-6.68,87.1,87.1,0,0,0-3.79-14.65,8,8,0,0,1,15.09-5.34A104.5,104.5,0,0,1,95.89,110.68Zm78.91,56.86a8,8,0,0,1-10.21-4.87,104.5,104.5,0,0,1-4.48-17.35,8,8,0,1,1,15.78-2.64,87.1,87.1,0,0,0,3.79,14.65A8,8,0,0,1,174.8,167.54Zm-14.69-56.86a104.5,104.5,0,0,1,4.48-17.35,8,8,0,0,1,15.09,5.34,87.1,87.1,0,0,0-3.79,14.65A8,8,0,0,1,168,120a8.52,8.52,0,0,1-1.33-.11A8,8,0,0,1,160.11,110.68Z" fill="var(--surface-deep)"/>
+            </g>
+          </svg>
+        </svg>
+        <span class="brand-wordmark"><span class="brand-title">Pitch Sequencing</span> <span class="brand-subtitle">Lab</span></span>
+      </a>
+      <nav class="tab-nav" aria-label="Site navigation">
+        <div class="tabs" role="tablist" aria-label="Site sections">
+          <a id="tab-home" href="/" role="tab" aria-selected="true" aria-controls="panel-home">Home</a>
+          <a id="tab-analytics" href="#analytics" role="tab" aria-selected="false" aria-controls="panel-analytics" tabindex="-1">Analytics</a>
+          <a id="tab-how-it-works" href="#how-it-works" role="tab" aria-selected="false" aria-controls="panel-how-it-works" tabindex="-1">How It Works</a>
+        </div>
+      </nav>
       <a class="source" href="https://baseballsavant.mlb.com/statcast_search">Baseball Savant ↗</a>
     </div>
   </header>
   <main class="shell">
-    <div class="intro">
+    <section class="tab-panel home" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+      <div class="home-hero">
+        <div class="home-copy">
+          <p class="home-kicker">A baseball analytics project</p>
+          <h1 tabindex="-1">What should you <span>throw next?</span></h1>
+          <p class="home-description">Pitch Sequencing Lab uses MLB pitch data and a Markov model to show how pitch choice changes the count and shapes the rest of a plate appearance.</p>
+          <div class="home-actions">
+            <a class="home-primary" href="#analytics" data-tab="tab-analytics">Open analytics <span aria-hidden="true">→</span></a>
+            <a class="home-secondary" href="#how-it-works" data-tab="tab-how-it-works">How It Works <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="home-figure">
+          <div class="home-photo">
+            <img src="/pitching-delivery.jpg" alt="Stock photo of a pitcher in blue following through with the ball in flight" width="1440" height="960">
+          </div>
+          <figcaption class="home-example">
+            <div class="home-example-head">
+              <div>
+                <p class="home-kicker">Observed next-pitch outcomes</p>
+                <strong>Verlander’s 1–2 changeup</strong>
+              </div>
+              <span>2023 · 23 pitches</span>
+            </div>
+            <dl class="home-example-stats">
+              <div><dt>Goes to 2–2</dt><dd>39.1%</dd></div>
+              <div><dt>Stays at 1–2</dt><dd>8.7%</dd></div>
+              <div><dt>Appearance ends</dt><dd>52.2%</dd></div>
+            </dl>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="home-project" aria-labelledby="project-title">
+        <div>
+          <p class="home-kicker">The project</p>
+          <h2 id="project-title">From pitch logs to pitch decisions.</h2>
+          <p class="home-description">The goal is to compare a pitch’s immediate value with its value over the rest of the plate appearance. The model estimates transitions from historical outcomes at each count and compares what pitchers actually threw with two rules for choosing the next pitch.</p>
+        </div>
+        <ul class="home-paths">
+          <li><a href="#analytics" data-tab="tab-analytics">
+            <span><strong>Explore a pitcher</strong><small>Compare pitch choices by count and season.</small></span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a href="#markov-chain" data-tab="tab-analytics">
+            <span><strong>Follow the count</strong><small>Trace where a pitch can lead in the transition graph.</small></span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a href="#mathematics" data-tab="tab-how-it-works">
+            <span><strong>Work through the math</strong><small>See how probabilities and pitch rewards are calculated.</small></span>
+            <span aria-hidden="true">→</span>
+          </a></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="intro" id="model-intro" aria-labelledby="player-title" hidden>
       <div>
         <p class="kicker" id="scope">MLB regular season</p>
-        <h1 id="player-title">Pitch sequencing</h1>
-        <p class="lede">Compare pitch choices by count, see where each pitch can take the plate appearance, and track changes across seasons.</p>
+        <h1 id="player-title" tabindex="-1">Pitch sequencing</h1>
+        <p class="lede">Explore how a pitcher works the count, how each pitch changes it, and where the plate appearance can end.</p>
       </div>
-      <button class="secondary" id="download" type="button" hidden>Download model JSON</button>
-    </div>
+      <button class="secondary" id="download" type="button" hidden>Download model JSON <span aria-hidden="true">↓</span></button>
+    </section>
 
-    <form id="analysis-form" class="filters">
-      <div class="player-field">
-        <label for="pitcher">Pitcher name or MLB ID</label>
-        <input id="pitcher" name="pitcher" type="search" value="Justin Verlander" autocomplete="off" maxlength="80" required aria-describedby="lookup-status">
-        <div id="suggestions" class="suggestions" aria-label="Player matches" hidden></div>
-        <span id="lookup-status" class="sr-only" role="status"></span>
-      </div>
-      <div><label for="start">From season</label><input id="start" name="start" type="number" min="2008" step="1" value="2023" required></div>
-      <div><label for="end">Through season</label><input id="end" name="end" type="number" min="2008" step="1" value="2024" required></div>
-      <div><label for="min-samples" title="Minimum observations of a pitch at a count for policy selection">Min. policy pitches</label><input id="min-samples" name="min_samples" type="number" min="1" max="1000" value="10" required></div>
-      <button class="primary" id="run" type="submit">Run analysis <span aria-hidden="true">→</span></button>
-    </form>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="model-controls" hidden>
+      <form id="analysis-form" class="filters">
+        <div class="player-field">
+          <label for="pitcher">Pitcher name or MLB ID</label>
+          <input id="pitcher" name="pitcher" type="search" value="Justin Verlander" autocomplete="off" maxlength="80" required aria-describedby="lookup-status">
+          <div id="suggestions" class="suggestions" aria-label="Player matches" hidden></div>
+          <span id="lookup-status" class="sr-only" role="status"></span>
+        </div>
+        <div><label for="start">From season</label><input id="start" name="start" type="number" min="2008" step="1" value="2023" required></div>
+        <div><label for="end">Through season</label><input id="end" name="end" type="number" min="2008" step="1" value="2024" required></div>
+        <div><label for="min-samples" title="Minimum observations of a pitch at a count for policy selection">Min. policy pitches</label><input id="min-samples" name="min_samples" type="number" min="1" max="1000" value="10" required></div>
+        <button class="primary" id="run" type="submit">Run analysis <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
 
-    <div id="results" hidden>
-      <div class="overview">
+      <div class="overview" id="model-overview" hidden>
         <div class="view-picker"><label for="dataset">Model view</label><select id="dataset"></select></div>
         <dl class="stats">
           <div><dt>Modeled pitches</dt><dd id="pitch-total"></dd></div>
@@ -49,47 +128,219 @@
           <div><dt>Pitch types</dt><dd id="pitch-types"></dd></div>
         </dl>
       </div>
-      <section class="explore" aria-labelledby="explore-title">
-        <div class="count-panel">
-          <h2 id="explore-title">Count explorer</h2>
-          <p>Select a ball-strike count.</p>
-          <div id="counts" class="counts" role="group" aria-label="Ball-strike count"></div>
-        </div>
-        <div class="pitch-panel">
-          <div class="section-head"><div><h2 id="count-title">Pitch choices</h2><p id="count-detail"></p></div></div>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="Pitch choice results"><table id="pitch-table">
-            <thead><tr><th scope="col">Pitch</th><th scope="col">Pitches</th><th scope="col">Usage</th><th scope="col">One-pitch reward</th><th scope="col">PA reward</th></tr></thead>
-            <tbody id="pitch-rows"></tbody>
-          </table></div>
-          <p class="empty" id="no-count" hidden>No modeled pitches at this count for the selected view.</p>
-          <div id="policies" class="policies"></div>
-        </div>
-      </section>
-
-      <section class="panel" aria-labelledby="transitions-title">
-        <div class="section-head"><div><h2 id="transitions-title">Next-pitch outcomes</h2><p id="transition-detail"></p></div></div>
-        <div id="transitions"></div>
-        <details class="projection" id="projection">
-          <summary>Projected plate-appearance outcomes</summary>
-          <p>The selected-pitch column models one pitch followed by the full-PA policy.</p>
-          <div class="table-wrap" id="projection-table" tabindex="0" role="region" aria-label="Projected outcome probabilities"></div>
-        </details>
-      </section>
-
-      <section class="panel" aria-labelledby="seasons-title">
-        <div class="section-head season-head">
-          <div><h2 id="seasons-title">Pitch mix by season</h2><p>Share of modeled pitches in each season.</p></div>
-          <div><label for="comparison">Season comparison</label><select id="comparison"><option value="all">All counts</option><option value="count">Selected count</option></select></div>
-        </div>
-        <div id="season-chart"></div>
-      </section>
-
-      <details class="audit">
-        <summary>Data coverage and model rules</summary>
-        <p>Source rows include regular-season pitches and can include automatic calls. The model uses the report’s pitch rewards, scores other plate-appearance endings at zero, and ends the chain at each plate-appearance result. PA reward projects one pitch followed by the full-PA policy. A dash indicates the available observations could not support the projection.</p>
-        <div id="audit-rows"></div>
-      </details>
     </div>
+
+    <section class="tab-panel" id="panel-analytics" role="tabpanel" aria-labelledby="tab-analytics" tabindex="0" hidden>
+      <div id="results" hidden>
+        <section class="explore" aria-labelledby="explore-title">
+          <div class="count-panel">
+            <h2 id="explore-title">Count explorer</h2>
+            <p>Select a ball-strike count.</p>
+            <div id="counts" class="counts" role="group" aria-label="Ball-strike count"></div>
+          </div>
+          <div class="pitch-panel">
+            <div class="section-head"><div><h2 id="count-title">Pitch choices</h2><p id="count-detail"></p></div></div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Pitch choice results"><table id="pitch-table">
+              <thead><tr><th scope="col">Pitch</th><th scope="col">Pitches</th><th scope="col">Usage</th><th scope="col">One-pitch reward</th><th scope="col">PA reward</th></tr></thead>
+              <tbody id="pitch-rows"></tbody>
+            </table></div>
+            <p class="empty" id="no-count" hidden>No modeled pitches at this count for the selected view.</p>
+            <div id="policies" class="policies"></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="transitions-title">
+          <div class="section-head"><div><h2 id="transitions-title">Next-pitch outcomes</h2><p id="transition-detail"></p></div></div>
+          <div id="transitions"></div>
+          <details class="projection" id="projection">
+            <summary>Projected plate-appearance outcomes</summary>
+            <p>The selected-pitch column models one pitch followed by the full-PA policy.</p>
+            <div class="table-wrap" id="projection-table" tabindex="0" role="region" aria-label="Projected outcome probabilities"></div>
+          </details>
+        </section>
+
+        <section class="analytics-section" id="markov-chain" aria-labelledby="chain-title">
+          <div class="chain-head">
+            <div>
+              <h2 id="chain-title" tabindex="-1">Markov chain</h2>
+              <p>Select a count to see where the next pitch can lead.</p>
+            </div>
+            <div class="chain-controls" id="chain-controls" hidden>
+              <div>
+                <label for="chain-mode">Transition rule</label>
+                <select id="chain-mode">
+                  <option value="observed">Observed pitch mix</option>
+                  <option value="greedy">Greedy policy</option>
+                  <option value="optimal">Full-PA policy</option>
+                  <option value="pitch">Single pitch type</option>
+                </select>
+              </div>
+              <div id="chain-pitch-field" hidden>
+                <label for="chain-pitch">Pitch type</label>
+                <select id="chain-pitch"></select>
+              </div>
+            </div>
+          </div>
+          <p class="empty" id="chain-placeholder" role="status">The graph will appear when a model is available.</p>
+          <div class="chain-layout" id="chain-results" hidden>
+            <div class="chain-card">
+              <div class="chain-toolbar">
+                <div class="chain-legend" aria-label="Graph legend">
+                  <span><i class="legend-count" aria-hidden="true"></i> Count</span>
+                  <span><i class="legend-ending" aria-hidden="true"></i> PA ending</span>
+                  <span><i class="legend-arrow" aria-hidden="true">→</i> Higher probability, thicker arrow</span>
+                </div>
+                <label class="chain-toggle"><input type="checkbox" id="chain-all-edges"> Show all ending paths</label>
+              </div>
+              <p class="chain-scroll-hint">Scroll the graph sideways to see every state.</p>
+              <div class="chain-scroll" id="chain-scroll" tabindex="0" role="region" aria-label="Scrollable transition graph"></div>
+              <p class="chain-caption">An ordinary two-strike foul loops back to the same count. Play stops at a plate-appearance ending.</p>
+            </div>
+            <aside class="chain-inspector" aria-labelledby="chain-count-title">
+              <div class="chain-inspector-head" aria-live="polite" aria-atomic="true">
+                <h3 id="chain-count-title" tabindex="-1">From 0-0</h3>
+                <p id="chain-summary"></p>
+              </div>
+              <div id="chain-branches"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="seasons-title">
+          <div class="section-head season-head">
+            <div><h2 id="seasons-title">Pitch mix by season</h2><p>Share of modeled pitches in each season.</p></div>
+            <div><label for="comparison">Season comparison</label><select id="comparison"><option value="all">All counts</option><option value="count">Selected count</option></select></div>
+          </div>
+          <div id="season-chart"></div>
+        </section>
+
+        <details class="audit">
+          <summary>Data coverage and model rules</summary>
+          <p>Source rows include regular-season pitches and can include automatic calls. The model uses the report’s pitch rewards, scores other plate-appearance endings at zero, and ends the chain at each plate-appearance result. PA reward projects one pitch followed by the full-PA policy. A dash indicates the available observations could not support the projection.</p>
+          <div id="audit-rows"></div>
+        </details>
+      </div>
+    </section>
+    <section class="tab-panel guide" id="panel-how-it-works" role="tabpanel" aria-labelledby="tab-how-it-works" tabindex="0" hidden>
+      <header class="guide-head">
+        <h1 tabindex="-1">How It Works</h1>
+        <p>Follow the process from historical pitch data to a Markov model, then work through the probabilities, rewards, and pitch-selection policies.</p>
+        <nav class="section-links" aria-label="How It Works sections">
+          <a href="#methodology" data-tab="tab-how-it-works">Methodology</a>
+          <a href="#mathematics" data-tab="tab-how-it-works">Mathematics</a>
+        </nav>
+      </header>
+      <section class="guide-section" id="methodology" aria-labelledby="methodology-title">
+        <header class="guide-section-head">
+          <p class="kicker">Methodology</p>
+          <h2 id="methodology-title" tabindex="-1">From pitch data to a model</h2>
+          <p>Each usable pitch contributes one observation of what happened at a particular count. Those observations estimate the transitions used in the analytics and the graph.</p>
+        </header>
+        <div class="guide-grid">
+          <article class="guide-article">
+            <section>
+              <h3>Collect regular-season pitches</h3>
+              <p>The app queries Baseball Savant for the pitcher and seasons you select. Choose an individual season to fit its own model, or pool all selected seasons by combining the pitch rows before estimating probabilities. Seasons with more usable pitches have more influence in the pooled view.</p>
+            </section>
+            <section>
+              <h3>Clean and classify each pitch</h3>
+              <p>The game ID, plate-appearance number, and pitch number identify a pitch. The importer validates pitcher, year, and game type. It excludes automatic calls, non-pitch events, unknown pitch types, invalid counts, unmapped results, and exact duplicates. The coverage section in Analytics shows the included and excluded rows for each season.</p>
+              <p>The model reads the count before the pitch and uses the play event and pitch description to assign the outcome. A ball adds a ball, a strike adds a strike, and an ordinary foul adds a strike up to two. A fourth ball, third strike, or other recorded ending closes the plate appearance. A caught foul tip or a foul bunt can produce a third strike.</p>
+            </section>
+            <section>
+              <h3>Fit transitions and compare policies</h3>
+              <p>A count is a state and a pitch type is an action. The model tallies outcomes separately for every count and pitch type. Applying a rule for choosing pitches at each count turns those action-specific probabilities into a Markov chain.</p>
+              <dl class="guide-definitions">
+                <div><dt>Observed mix</dt><dd>Uses the historical pitch mix at each count, including pitches with low samples.</dd></div>
+                <div><dt>Greedy policy</dt><dd>Chooses the eligible pitch with the highest expected reward on the next pitch.</dd></div>
+                <div><dt>Full-PA policy</dt><dd>Chooses the eligible pitch with the highest expected total reward through the end of the plate appearance, where a projection is available.</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3>Interpret the results</h3>
+              <p>The minimum sample applies separately to each pitch type at each count. It gates the two optimized policies. Low-sample pitches still appear in the historical mix, pitch table, and single-pitch graph. A projection can be unavailable when a required later count has no supported continuation or the modeled count cannot be left.</p>
+              <p>The model conditions on the current count and pitch type. Pitch history, batter, handedness, location, and game situation are outside the fitted state. Historical outcomes reflect the contexts in which the pitcher chose each pitch, so the estimates do not establish what would happen if a pitcher changed strategy.</p>
+            </section>
+          </article>
+          <aside class="guide-aside" aria-labelledby="method-sources">
+            <h3 id="method-sources">Data and rules</h3>
+            <p>The app accepts seasons from 2008 onward. Coverage and pitch classifications vary by season.</p>
+            <ul class="source-list">
+              <li><a href="https://baseballsavant.mlb.com/statcast_search">Baseball Savant pitch search ↗</a></li>
+              <li><a href="https://baseballsavant.mlb.com/csv-docs">Statcast CSV field definitions ↗</a></li>
+              <li><a href="https://www.mlb.com/glossary/rules/foul-tip">MLB foul tip rule ↗</a></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="guide-section" id="mathematics" aria-labelledby="mathematics-title">
+        <header class="guide-section-head">
+          <p class="kicker">Mathematics</p>
+          <h2 id="mathematics-title" tabindex="-1">The mathematics of the count</h2>
+          <p>Pitch selection is a finite Markov decision process. Fix a pitch-selection rule and it becomes a Markov chain with 12 ball-strike states and six absorbing endings.</p>
+        </header>
+        <div class="guide-grid">
+          <article class="guide-article">
+            <section>
+              <h3>Estimate transition probabilities</h3>
+              <p>Let <var>s</var> be the pre-pitch count, <var>a</var> a pitch type, and <var>o</var> a pitch outcome. The estimated probability is the number of matching outcomes divided by all usable pitches of that type at the count.</p>
+              <p class="formula">p(o | s, a) = n(s, a, o) / n(s, a)</p>
+              <p>Let <var>π(a | s)</var> be the policy’s probability of choosing pitch <var>a</var>, and <var>t(s, o)</var> the destination of outcome <var>o</var>. The transition probability to <var>s′</var> sums the contributions from every pitch and outcome that ends there.</p>
+              <p class="formula">P<sub>π</sub>(s′ | s) = ∑<sub>a</sub> π(a | s) × ∑<sub>o: t(s, o) = s′</sub> p(o | s, a)</p>
+              <p>The historical policy weights each pitch by its usage, <var>n(s, a) / n(s)</var>. A deterministic policy puts all the weight on its chosen pitch. On the graph, a strike and an ordinary foul can share an arrow when they move to the same count. The details show the individual outcome probabilities.</p>
+            </section>
+            <section>
+              <h3>Score the next pitch</h3>
+              <p>Each outcome has a fixed model reward <var>r(s, o)</var>. The immediate value <var>R(s, a)</var> is the probability-weighted average of those rewards. The greedy policy takes the eligible action with the largest <var>R(s, a)</var>.</p>
+              <p class="formula">R(s, a) = ∑<sub>o</sub> p(o | s, a) × r(s, o)</p>
+            </section>
+            <section>
+              <h3>Solve through the end of the plate appearance</h3>
+              <p>Let <var>V(s)</var> be the expected future reward from count <var>s</var>. At an ending, future reward is zero because the reward for the terminal pitch has already been counted. Let <var>q(s, a)</var> be the probability of staying at the same count. For a policy that picks <var>a</var> at <var>s</var>, the self-loop contributes <var>q(s, a) × V(s)</var> to the recurrence. Moving that term to the left gives the following candidate value.</p>
+              <p class="formula">[R(s, a) + ∑<sub>o: t ≠ s</sub> p(o | s, a) × V(t(s, o))] / [1 − q(s, a)]</p>
+              <p>The full-PA policy takes the largest supported candidate among eligible pitches. This solves the Bellman equation at the count. After a foul returns the chain to the same count, the policy makes the same choice again. Every move to a different live count increases balls or strikes, so the model works backward from 3–2 to 0–0. The observed policy uses the same recurrence with probabilities and rewards averaged over its pitch mix.</p>
+              <p>The model uses the same recurrence for expected pitches (a value of one for each pitch) and each ending probability (an indicator of one for that ending and zero for the others). An action with a 100% self-loop has no supported projection under repetition.</p>
+            </section>
+            <section>
+              <h3>Project one selected pitch</h3>
+              <p>The <strong>PA reward</strong> column scores one pitch of the selected type and then follows the full-PA policy wherever that pitch leads. A two-strike foul adds the policy’s continuation at the same count. The calculation applies the selected action only once, even if it falls below the policy sample minimum.</p>
+              <p class="formula">Q(s, a) = R(s, a) + ∑<sub>o</sub> p(o | s, a) × V<sub>full PA</sub>(t(s, o))</p>
+            </section>
+            <section class="worked-example">
+              <h3>Worked example · Verlander’s 1–2 changeup in 2023</h3>
+              <p>There were 23 usable changeups at 1–2. Nine balls moved the count to 2–2, two ordinary fouls stayed at 1–2, and the other pitches ended the appearance with seven outs in play, two strikeouts, and three hits.</p>
+              <p class="formula">[9 × (−1) + 2 × 0 + 7 × 5 + 2 × 5 + 3 × (−5)] / 23 = +0.91</p>
+              <p>That is the one-pitch reward. The two foul observations give the arrow back to 1–2 a probability of 2 / 23, or 8.7%.</p>
+              <p>At the default minimum of 10, the full-PA policy values for 2–2 and 1–2 are about 3.03 and 2.95. Only the ball and foul branches can add future reward. Using the rounded continuation values gives the displayed PA reward.</p>
+              <p class="formula">21 / 23 + (9 / 23 × 3.03) + (2 / 23 × 2.95) ≈ +2.36</p>
+            </section>
+          </article>
+          <aside class="guide-aside" aria-labelledby="reward-schedule">
+            <h3 id="reward-schedule">Reward schedule</h3>
+            <p>Positive values favor the pitcher. Values are model points.</p>
+            <dl class="reward-list">
+              <div><dt>Strikeout or out in play</dt><dd>+5</dd></div>
+              <div><dt>Strike or foul before two strikes</dt><dd>+1</dd></div>
+              <div><dt>Ordinary two-strike foul</dt><dd>0</dd></div>
+              <div><dt>Other PA ending</dt><dd>0</dd></div>
+              <div><dt>Ball</dt><dd>−1</dd></div>
+              <div><dt>Walk or hit by pitch</dt><dd>−3</dd></div>
+              <div><dt>Hit</dt><dd>−5</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <p>Matthew Tan · 2026</p>
+      <nav aria-label="Social profiles">
+        <a href="https://github.com/matttan2" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/matthewtan20/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

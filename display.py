@@ -17,6 +17,12 @@ ASSETS = {
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
     "/charts.js": ("charts.js", "text/javascript"),
+    "/chain.js": ("chain.js", "text/javascript"),
+    "/chain.css": ("chain.css", "text/css"),
+    "/home.css": ("home.css", "text/css"),
+    "/pitching-delivery.jpg": ("pitching-delivery.jpg", "image/jpeg"),
+    "/fonts/barlow-condensed-700.woff2": ("fonts/barlow-condensed-700.woff2", "font/woff2"),
+    "/fonts/dm-sans.woff2": ("fonts/dm-sans.woff2", "font/woff2"),
 }
 CSP = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 
@@ -24,7 +30,8 @@ CSP = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 's
 class Dashboard(BaseHTTPRequestHandler):
     def reply(self, status, content, media_type):
         self.send_response(status)
-        self.send_header("Content-Type", f"{media_type}; charset=utf-8")
+        content_type = f"{media_type}; charset=utf-8" if media_type.startswith(("text/", "application/json")) else media_type
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(content)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")

@@ -25,6 +25,33 @@ The dashboard listens on the loopback interface for local use. It uses public ML
 python3 display.py --model data/models/434378/2023-2024-min10.json
 ```
 
+## Deploy on Vercel
+
+The repository includes a FastAPI entrypoint in `app.py` and Vercel configuration.
+Import `matttan2/pitch-sequencing-lab` into Vercel, select the **Hobby** plan, use
+the repository root, and keep the detected **FastAPI** framework. No environment
+variables, API keys, database, or custom build command are required. Set `main`
+as the production branch so future pushes deploy automatically.
+
+Vercel serves the existing frontend as static assets and runs `/api` routes in a
+Python function. The default Verlander 2023–2024 analysis is bundled in `samples/`.
+Other analyses fetch MLB data on demand, support up to five seasons per request,
+and use temporary storage that is removed after processing. Completed results
+are cached in memory for up to six hours on a warm instance; they are not saved
+permanently. Accounts and saved analyses can later use an external database.
+
+To run the hosted entrypoint locally, use Python 3.12:
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8765
+```
+
+Run all checks with `.venv/bin/python -m unittest discover -s tests`.
+The original `python3 display.py` and command-line pipeline still work with the
+Python standard library. Their season ranges are not limited by the hosted API.
+
 ## Run the pipeline from the command line
 
 ```sh
@@ -66,4 +93,4 @@ See the [Baseball Savant search](https://baseballsavant.mlb.com/statcast_search)
 
 The current regular-season export for Verlander's 2023 season yields 2,602 modeled pitches after excluding three automatic calls. At 1–2, nine of 23 changeups produced a strikeout or an out in play, matching the original 39.13% rate. At 3–2, two changeups produced one out and one foul, for an immediate reward of 2.50 with the documented weights. The result is marked low sample at the default policy threshold.
 
-Run the local model and cleaning checks with `python3 -m unittest discover -s tests`.
+Run the model, cleaning, local-server, and hosted-API checks with `.venv/bin/python -m unittest discover -s tests` after installing the development requirements above.

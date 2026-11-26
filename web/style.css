@@ -148,6 +148,7 @@ input, select { color: var(--ink); background: var(--surface-deep); width: 100%;
 .match small { color: var(--muted); }
 .status { margin-top: 0.65rem; color: var(--accent); font-size: 0.87rem; }
 .status:empty { margin: 0; }
+.filter-note { margin-top: 0.65rem; color: var(--muted); font-size: 0.8rem; }
 .status.error { color: #ffb1a8; }
 
 .overview { display: flex; align-items: center; gap: 2rem; justify-content: space-between; padding-block: 1.35rem; }

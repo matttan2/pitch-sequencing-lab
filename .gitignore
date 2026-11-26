@@ -3,6 +3,7 @@ data/
 .DS_Store
 *.pdf
 .venv/
+.vercel/
 .env
 .env.*
 !.env.example

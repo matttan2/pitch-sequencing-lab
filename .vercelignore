@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+data
+tests
+.env
+.env.*
+*.pdf
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store

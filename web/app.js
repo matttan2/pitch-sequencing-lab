@@ -21,6 +21,9 @@ let lookupRequest;
 
 async function getJSON(path, options) {
   const response = await fetch(path, options);
+  if (!response.headers.get("Content-Type")?.includes("application/json")) {
+    throw new Error("The analysis service did not return a result. Try fewer seasons or try again shortly.");
+  }
   const value = await response.json();
   if (!response.ok) throw new Error(value.error || `Request failed (${response.status}).`);
   return value;
@@ -194,6 +197,10 @@ function startModel() {
   const path = analysisPath();
   return load(async () => {
     const config = await getJSON("/api/config");
+    if (config.maxSeasons) {
+      byId("season-limit").textContent = `Analyze up to ${config.maxSeasons} seasons at a time.`;
+      byId("season-limit").hidden = false;
+    }
     for (const name of ["start", "end"]) {
       byId(name).min = config.minSeason;
       byId(name).max = config.maxSeason;
